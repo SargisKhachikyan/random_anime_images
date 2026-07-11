@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/widgets.dart';
 
 class AnimeImage extends StatelessWidget {
@@ -6,8 +8,8 @@ class AnimeImage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Image.network(
-      imageUrl,
+    return Image.file(
+      File(imageUrl),
       width: 300,
       height: 300,
       fit: BoxFit.cover,

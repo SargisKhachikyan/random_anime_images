@@ -24,6 +24,22 @@ class ImageDataModel {
       color: json['color_dominant'] != null ? _colorFromJson(List<int>.from(json['color_dominant'])) : null,
     );
   }
+
+  ImageDataModel copyWith({
+    List<String>? tags,
+    String? rating,
+    String? ratingNumber,
+    String? imageUrl,
+    Color? color,
+  }) {
+    return ImageDataModel(
+      tags: tags ?? this.tags,
+      rating: rating ?? this.rating,
+      ratingNumber: ratingNumber ?? this.ratingNumber,
+      imageUrl: imageUrl ?? this.imageUrl,
+      color: color ?? this.color,
+    );
+  }
 }
 
 Color _colorFromJson(List<int> colorList) {
