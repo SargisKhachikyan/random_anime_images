@@ -23,7 +23,7 @@ class ImageRepository {
     await _dataBaseService.insertImageData(updatedImageModel);
     
     return updatedImageModel;
-  }
+  } 
 
   Future<String> _makeImageLocal(String url) async {
     final directory = await getApplicationDocumentsDirectory();

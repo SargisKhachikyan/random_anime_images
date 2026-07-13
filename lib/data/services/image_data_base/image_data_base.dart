@@ -2,11 +2,12 @@ import 'dart:convert';
 
 import 'package:api_image_project/presentation/models/image_data_model.dart';
 import 'package:sqflite/sqflite.dart';
+import 'package:uuid/uuid.dart';
 
 class ImageDataBase {
   static Database? _db;
-
-  static void initDb() async {
+  
+  static Future<void> initDb() async {
     String databasesPath = await getDatabasesPath();
     String path = '$databasesPath/image_database.db';
     _db = await openDatabase(
@@ -26,7 +27,7 @@ class ImageDataBase {
     );
   }
 
-   Future<void> insertImageData(ImageDataModel imageData) async {
+  Future<void> insertImageData(ImageDataModel imageData) async {
     await _db!.insert(
       'images',
       {

@@ -11,6 +11,6 @@ class ImageApiService {
 
     final data = jsonDecode(response.body);
 
-    return (data as List)[2] as Map<String, dynamic>;
+    return (data as List).first as Map<String, dynamic>;
   }
 }
